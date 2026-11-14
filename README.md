@@ -18,7 +18,7 @@ Protótipo funcional; **13 testes passando** e build de produção confirmado (~
 - **Gráficos** (`VisitsChart.tsx`, `ConversionChart.tsx`, `BounceChart.tsx`): séries temporais com `ChartCard` como moldura.
 - **Registro do Chart.js** (`lib/chartRegistry.ts`): registra escalas/controllers do build ESM (necessário na app e nos testes).
 - **Utilitários** (`lib/chartUtils.ts`): helpers de formatação das séries.
-- **Dados** (`data/metrics.ts`): séries sintéticas determinísticas — tudo deriva de semente fixa + índice, datas com época fixa, valores a 2 casas.
+- **Dados** (`data/metrics.ts`): séries sintéticas determinísticas, tudo deriva de semente fixa + índice, datas com época fixa, valores a 2 casas.
 
 ## Arquitetura
 
@@ -41,7 +41,7 @@ flowchart LR
 
 ## Estrutura do repositório
 
-```
+```text
 dashboard-metricas-site/
 ├── src/
 │   ├── components/      # MetricCard, ChartCard, Visits/Conversion/BounceChart
@@ -78,13 +78,13 @@ npm test
 # Test Files  3 passed · Tests  13 passed (13)
 
 npm run build
-# ✓ built in ~2s (bundle ~311 kB, ~105 kB gzip)
+# built in ~2s (bundle ~311 kB, ~105 kB gzip)
 ```
 
 ## Decisões técnicas e trade-offs
 
 - **Dados determinísticos** (época fixa, sem Math.random): testes e screenshots estáveis; em troca, precisa de API para dados reais.
-- **chartRegistry explícito**: o Chart.js em ESM não auto-registra controllers/escalas — registrar manualmente evita surpresas em build e teste.
+- chartRegistry explícito: o Chart.js em ESM não auto-registra controllers/escalas, registrar manualmente evita surpresas em build e teste.
 
 ## Limitações conhecidas e roadmap
 
@@ -97,4 +97,4 @@ Projeto individual de Kelvin Oliveira, construído com agentes de IA orquestrado
 
 ## Licença e autor
 
-MIT — Copyright (c) 2026 Kelvin Oliveira. Autor: [Kelvin Oliveira](https://github.com/KelvinOliveiraCode) · [Portfólio](https://kelvinoliveiracode.github.io/portfolio/)
+MIT. Copyright (c) 2026 Kelvin Oliveira. Autor: [Kelvin Oliveira](https://github.com/KelvinOliveiraCode) · [Portfólio](https://kelvinoliveiracode.github.io/portfolio/)
